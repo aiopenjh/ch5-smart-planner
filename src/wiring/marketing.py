@@ -1,8 +1,20 @@
 from fastapi import FastAPI
+from marketing.application.service import MarketingApplicationService
+from marketing.domain.service.workflow_service import SupervisorWorkflowEngine
+from marketing.infrastructure.langgraph.engine import LangGraphMarketingSupervisorEngine
+from marketing.presentation.dependencies import provide_marketing_service, provide_workflow_engine
+from shared.infra.database import db_manager
 
-from ..marketing.presentation.router import router
+marketing_adapter = LangGraphMarketingSupervisorEngine(db_manager=db_manager)
 
+def create_workflow_engine() -> SupervisorWorkflowEngine:
+    return marketing_adapter
 
-def register(app: FastAPI) -> None:
-    # TODO: 팝업스토어 바이럴 마케팅팀 서비스에 그래프와 공통 인프라를 주입한다.
-    app.include_router(router, prefix="/v1")
+def create_marketing_service() -> MarketingApplicationService:
+    return MarketingApplicationService(workflow_engine=marketing_adapter)
+
+def wire_marketing_dependencies(app: FastAPI) -> None:
+    app.dependency_overrides.update({
+        provide_workflow_engine: create_workflow_engine,
+        provide_marketing_service: create_marketing_service,
+    })

@@ -1,0 +1,23 @@
+[project]
+name = "smart-planner"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi",
+    "langchain",
+    "langchain-core",
+    "langchain-openai",
+    "langfuse",
+    "langgraph",
+    "langgraph-checkpoint-postgres",
+    "mcp",
+    "psycopg[binary,pool]",
+    "pydantic",
+    "pydantic-settings",
+    "python-multipart",
+    "uvicorn",
+]
+
+[tool.uv]
+package = false

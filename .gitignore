@@ -1,5 +1,6 @@
 .venv/
 /.study-backup/
+/docs/study-plan.md
 .env
 .env.*
 !.env.example

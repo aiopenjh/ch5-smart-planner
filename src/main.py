@@ -27,7 +27,6 @@ app = FastAPI(
     lifespan=lifespan,
     responses={
         422: {"model": APIResponse[None], "description": "입력 검증 실패"},
-        501: {"model": APIResponse[None], "description": "직접 구현할 실습 단계"},
     },
 )
 

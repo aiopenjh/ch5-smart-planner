@@ -10,3 +10,4 @@ class PopupHeadquarterState(TypedDict):
     project_vision: str        # 전사 팝업스토어 런칭 비전 및 컨셉
     assigned_division: str     # 본부장이 작업을 위임할 전문 하위 부서
     final_launch_spec: str     # 최종 확정된 런칭 스펙 보고서
+    iteration_count: int       # 무한 위임 방지용 본부장 판단 횟수

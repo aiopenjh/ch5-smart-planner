@@ -34,10 +34,10 @@ def _build_system_prompt(state: PlannerWorkflowState) -> str:
 
 
 def _is_rain_expected(messages: list[BaseMessage]) -> bool:
-    """가장 최근에 성공한 날씨 조회 결과가 비인지 확인한다."""
+    """가장 최근 날씨 조회에서 비가 확인됐는지 판단한다."""
     for msg in reversed(messages):
         if isinstance(msg, ToolMessage) and msg.name == get_weather_mcp_tool.name and msg.status == "success":
-            return json.loads(msg.content)["is_rainy"]
+            return json.loads(msg.content)["is_rainy"] is True
     return False
 
 

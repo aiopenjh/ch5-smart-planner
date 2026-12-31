@@ -1,0 +1,10 @@
+# 실제 실행 로그에서 관련 줄만 추렸습니다. MCP 세션 번호는 가리고, 파일 경로는 파일 이름만 남겼습니다.
+
+2026-12-31 11:16:54 [INFO] (service.py:12) - [Business] 신사업 프로젝트 요청: project_id=seongsu_biz_01
+2026-12-31 11:16:58 [INFO] (headquarter_supervisor.py:38) - [Top Headquarter] 본부장 지시: fnb_product_team (근거: 아직 제출된 기획안이 없어 메뉴명, 재료 조합, 권장 판매가, 목표 원가율을 검토할 수 없습니다. 상품기획팀에서 기획안을 제출해야 합니다.)
+2026-12-31 11:16:58 [INFO] (workflow.py:17) - [Hierarchy] 총괄 본부장 → F&B 상품기획팀 위임
+2026-12-31 11:17:04 [INFO] (fnb_team.py:35) - [Sub-Team: F&B Product] 메뉴 기획 및 원가 산정 완료 (512자)
+2026-12-31 11:17:04 [INFO] (workflow.py:21) - [Hierarchy] F&B 상품기획팀 → 총괄 본부장 결과 제출
+2026-12-31 11:17:05 [INFO] (headquarter_supervisor.py:38) - [Top Headquarter] 본부장 지시: FINISH (근거: 메뉴명, 재료 조합, 권장 판매가, 목표 원가율과 1인분 원가가 모두 제시되어 있으며, 프리미엄 수제 약과 디저트 팝업이라는 사업 비전에도 부합합니다.)
+2026-12-31 11:17:06 [INFO] (service.py:14) - [Business] 신사업 프로젝트 종료: project_id=seongsu_biz_01, status=LAUNCH_READY
+INFO:     127.0.0.1:56750 - "POST /v1/business/projects HTTP/1.1" 201 Created

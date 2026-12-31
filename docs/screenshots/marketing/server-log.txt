@@ -1,0 +1,10 @@
+# 실제 실행 로그에서 관련 줄만 추렸습니다. MCP 세션 번호는 가리고, 파일 경로는 파일 이름만 남겼습니다.
+
+2026-12-31 11:16:54 [INFO] (service.py:12) - [Marketing] 캠페인 기획 요청: thread=seongsu_mkt_01
+2026-12-31 11:16:58 [INFO] (supervisor.py:42) - [Marketing Supervisor] 팀장 판단: next_worker=trend_researcher (이유: 아직 작업 기록이 없어 '[성수동 트렌드 분석]'이 없습니다. 기준에 따라 trend_researcher를 선택합니다.)
+2026-12-31 11:17:02 [INFO] (workers.py:43) - [Worker: Trend Researcher] 트렌드 분석 완료 (390자)
+2026-12-31 11:17:04 [INFO] (supervisor.py:42) - [Marketing Supervisor] 팀장 판단: next_worker=copywriter (이유: 성수동 트렌드 분석 기록은 있지만 바이럴 카피 기획 기록이 없습니다. 카피 기획을 진행하도록 copywriter를 선택합니다.)
+2026-12-31 11:17:06 [INFO] (workers.py:54) - [Worker: Copywriter] 바이럴 카피 작성 완료 (272자)
+2026-12-31 11:17:07 [INFO] (supervisor.py:42) - [Marketing Supervisor] 팀장 판단: next_worker=FINISH (이유: 성수동 트렌드 분석과 릴스 카피 3개, 메인 슬로건, 방문 인증샷 해시태그가 모두 준비되어 있습니다.)
+2026-12-31 11:17:07 [INFO] (service.py:14) - [Marketing] 캠페인 기획 종료: thread=seongsu_mkt_01, status=COMPLETED
+INFO:     127.0.0.1:62355 - "POST /v1/marketing/campaigns HTTP/1.1" 201 Created

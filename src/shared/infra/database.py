@@ -1,7 +1,11 @@
+from contextlib import asynccontextmanager
+from typing import AsyncGenerator
+
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
-from psycopg_pool import AsyncConnectionPool
+from psycopg_pool import AsyncConnectionPool, PoolTimeout
 
 from shared.core.config import settings
+from shared.core.exceptions import SharedException
 from shared.core.logger import get_logger
 
 logger = get_logger(__file__)
@@ -38,6 +42,25 @@ class DatabaseManager:
 
     def get_checkpointer(self, conn) -> AsyncPostgresSaver:
         return AsyncPostgresSaver(conn)
+
+    @asynccontextmanager
+    async def open_checkpointer(self) -> AsyncGenerator[AsyncPostgresSaver, None]:
+        """풀에서 연결을 하나 빌려 체크포인터로 쓰고, 끝나면 돌려준다."""
+        if self.pool is None:
+            raise SharedException(
+                "DB가 설정되지 않았습니다. DATABASE_URL을 확인하세요.",
+                status_code=503,
+                error_code="DB_NOT_CONFIGURED",
+            )
+        try:
+            async with self.pool.connection(timeout=5) as conn:
+                yield self.get_checkpointer(conn)
+        except PoolTimeout as exc:
+            raise SharedException(
+                "DB에 연결하지 못했습니다. PostgreSQL이 켜져 있는지 확인하세요.",
+                status_code=503,
+                error_code="DB_CONNECTION_ERROR",
+            ) from exc
 
 
 db_manager = DatabaseManager()

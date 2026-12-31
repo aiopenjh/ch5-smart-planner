@@ -3,8 +3,9 @@ from langchain_core.messages import BaseMessage
 from langgraph.graph.message import add_messages
 
 def merge_feedback(current: list[str], update: list[str] | str) -> list[str]:
-    # TODO: 문자열이나 목록으로 들어오는 피드백을 기존 기록에 누적하세요.
-    raise NotImplementedError("merge_feedback")
+    """기존 피드백을 유지하면서 새 피드백을 뒤에 붙이는 리듀서. 빈 의견은 버린다."""
+    new_items = [update] if isinstance(update, str) else update
+    return current + [item for item in new_items if item]
 
 
 class PlannerWorkflowState(TypedDict):

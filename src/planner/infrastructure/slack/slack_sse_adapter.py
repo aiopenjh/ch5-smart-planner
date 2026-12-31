@@ -1,10 +1,12 @@
 from planner.domain.service.notification_service import NotificationDomainService
-from shared.core.config import settings
+from shared.core.logger import get_logger
+from shared.infra.remote_mcp import call_mcp_tool
+
+logger = get_logger(__file__)
 
 
 class SlackSSEMCPNotificationAdapter(NotificationDomainService):
-    def __init__(self):
-        self.endpoint_url = settings.REMOTE_MCP_SSE_URL
+    """공용 MCP 서버의 send_slack_approval 도구로 승인 카드를 보낸다."""
 
     async def send_approval_request(
         self,
@@ -13,5 +15,15 @@ class SlackSSEMCPNotificationAdapter(NotificationDomainService):
         max_budget: float,
         plan_summary: str,
     ) -> bool:
-        # TODO: MCP의 send_slack_approval 요청을 만들고 발송 결과를 해석하세요.
-        raise NotImplementedError("send_approval_request")
+        result = await call_mcp_tool(
+            "send_slack_approval",
+            {
+                "task_title": "여행 일정 승인 요청",
+                "thread_id": thread_id,
+                "metadata_fields": {"여행 도시": city, "총예산": f"{max_budget:,.0f}원"},
+                "summary_text": plan_summary,
+            },
+        )
+        if not result["success"]:
+            logger.warning("[Slack] 승인 카드 발송 실패: %s", result)
+        return result["success"]

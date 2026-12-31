@@ -1,8 +1,8 @@
 from typing import Annotated, TypedDict
 
 def merge_campaign_records(current: list[str], update: list[str] | str) -> list[str]:
-    # TODO: 이전 작업을 유지하면서 새 작업 기록을 순서대로 합치세요.
-    raise NotImplementedError("merge_campaign_records")
+    """팀원의 작업 기록을 지우지 않고 순서대로 뒤에 붙이는 리듀서"""
+    return current + ([update] if isinstance(update, str) else update)
 
 
 class MarketingTeamState(TypedDict):
